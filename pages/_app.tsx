@@ -7,6 +7,7 @@ import { SWRConfig } from "swr";
 import resolveConfig from "tailwindcss/resolveConfig";
 import tailwindConfig from "../tailwind.config.js";
 import { useInitTheme } from "@/hooks/useInitTheme";
+import { Analytics } from "@vercel/analytics/react";
 
 const fullConfig = resolveConfig(tailwindConfig);
 const bg = (fullConfig.theme?.backgroundColor as any).skin;
@@ -33,6 +34,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           <div className="font-body">
             <Component {...pageProps} />
           </div>
+          <Analytics />
         </RainbowKitProvider>
       </WagmiConfig>
     </SWRConfig>
